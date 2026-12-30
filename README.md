@@ -1,77 +1,103 @@
 # HR System
 
-A modern human resources management system for managing employees, leave, attendance, payroll, and organizational structure.
+An internal web app for managing employee records and leave, built to replace BambooHR.
 
 ## Features
 
-- Employee profiles and document management
-- Attendance and time tracking
-- Leave requests and approval workflows
-- Payroll processing and payslip management
-- Department and role management
-- Recruitment and applicant tracking
-- Performance reviews and employee goals
-- Role-based access control
-- Reporting and analytics
+* Login, logout and password change
+* Three roles: HR Administrator, Manager and Employee
+* Employee records with department, manager, employment type and contacts
+* Searchable people directory
+* Private employee details visible only to HR, the employee and their manager
+* Leave requests with balances, overlap checks and cancellation
+* Leave approval or rejection by the manager or HR
+* Admin panel for departments and leave types
 
-## Tech Stack
+## Roadmap
 
+Not built yet:
 
+* Public holidays in leave calculations
+* Employee documents
+* Onboarding and offboarding
+* Attendance and time tracking
+* Reports
+* Recruitment and performance reviews
+* Payroll
 
-## Getting Started
+## Tech stack
 
-### Prerequisites
+* Python 3.10 or newer
+* Django 5.2
+* Server rendered Django templates and plain CSS
+* SQLite for local development, PostgreSQL optional
 
-
-
-### Installation
+## Getting started
 
 ```bash
 git clone <repository-url>
 cd hr-system
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
 ```
 
-## Project Structure
+Then:
+
+1. Open `http://127.0.0.1:8000/admin` and add a department.
+2. Open `http://127.0.0.1:8000/people/` and add employees.
+3. Each employee logs in with their email and temporary password, then changes the password.
+
+## Configuration
+
+Local development needs no configuration. Settings are read from environment variables. A `.env` file is not loaded automatically.
+
+| Variable | Purpose | Default |
+| :--- | :--- | :--- |
+| `DEBUG` | Set to `False` in production | `True` |
+| `SECRET_KEY` | Required when `DEBUG` is `False` | Development key |
+| `ALLOWED_HOSTS` | Comma separated host names | `localhost,127.0.0.1` |
+| `DB_NAME` | Setting this switches to PostgreSQL | Not set (SQLite) |
+| `DB_USER` | Database user | `postgres` |
+| `DB_PASSWORD` | Database password | Empty |
+| `DB_HOST` | Database host | `localhost` |
+| `DB_PORT` | Database port | `5432` |
+
+## Project structure
 
 ```text
 hr-system/
-├── frontend/      # User interface
-├── backend/       # API and business logic
-├── database/      # Database migrations and seeds
-└── README.md
-```
-
-## Environment Variables
-
-Configure the application's database, authentication, and external service settings.
-
-```env
-DATABASE_URL=
-JWT_SECRET=
-APP_URL=
+    accounts/     User model and roles
+    employees/    Departments, records and directory
+    leave/        Leave types, requests, approvals and tests
+    config/       Settings and URLs
+    templates/    Pages
+    static/       Stylesheet
+    manage.py
 ```
 
 ## Testing
 
-Run the project's test suite using the configured package scripts or test runner.
-
 ```bash
-npm test
+python manage.py test
 ```
 
 ## Security
 
-- Use strong authentication and password policies
-- Restrict access using role-based permissions
-- Protect sensitive employee and payroll data
-- Keep dependencies and environment secrets secure
+* Use made up data until the company approves real employee records.
+* Never commit secrets or database files.
+* Production hosting, static file serving and backups still need to be set up.
 
 ## Contributing
 
 1. Create a feature branch.
 2. Make your changes and add tests.
-3. Submit a pull request for review.
+3. Use conventional commit messages.
+4. Open a pull request for review.
 
 ## License
 
-Specify the project license here.
+To be decided.
