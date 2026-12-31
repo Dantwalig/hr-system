@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Documents: {{ person }}</h1>
+<div class="scroll"><table>
+  {% for d in person.documents.all %}
+  <tr><td><a href="{% url 'document_download' d.pk %}">{{ d.title }}</a></td><td>{{ d.uploaded_at|date }}</td>
+  <td>{% if user.is_hr %}<form method="post" action="{% url 'document_delete' d.pk %}">{% csrf_token %}<button>Delete</button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td>No documents yet.</td></tr>
+  {% endfor %}
+</table></div>
+{% if user.is_hr %}
+  <h2>Upload</h2>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Upload</button></form>
+{% endif %}
+{% endblock %}
