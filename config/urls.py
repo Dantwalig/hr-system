@@ -8,5 +8,6 @@ urlpatterns = [
     path("logout/", auth.LogoutView.as_view(), name="logout"),
     path("password/", auth.PasswordChangeView.as_view(template_name="form.html", success_url="/", extra_context={"title": "Change password"}), name="password"),
     path("people/", include("employees.urls")),
+    path("documents/", include("documents.urls")),
     path("", include("leave.urls")),
 ]
