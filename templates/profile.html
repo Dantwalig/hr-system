@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ person }}</h1>
+<p>{{ person.job_title }}, {{ person.department }}</p>
+<p>Email: {{ person.user.email }}<br>Manager: {{ person.manager|default:"None" }}</p>
+{% if private %}
+<p>Employee number: {{ person.employee_number }}<br>Type: {{ person.get_employment_type_display }}<br>Start date: {{ person.start_date }}<br>Phone: {{ person.phone }}<br>Emergency contact: {{ person.emergency_contact }}</p>
+{% endif %}
+{% if user.is_hr %}<p><a href="{% url 'employee_edit' person.pk %}">Edit employee</a></p>{% endif %}
+{% endblock %}
