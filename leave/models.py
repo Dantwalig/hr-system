@@ -57,3 +57,14 @@ def days_left(employee, leave_type, year):
         status__in=["pending", "approved"],
     )
     return leave_type.days_per_year - sum(r.days for r in taken)
+
+
+class Holiday(models.Model):
+    date = models.DateField(unique=True)
+    name = models.CharField(max_length=100)
+
+    class Meta:
+        ordering = ["date"]
+
+    def __str__(self):
+        return f"{self.name} ({self.date})"
