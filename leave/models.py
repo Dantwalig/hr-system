@@ -6,8 +6,10 @@ from employees.models import Employee
 
 
 def working_days(start, end):
-    """Weekdays from start to end, inclusive. Public holidays are not excluded yet."""
-    return sum((start + timedelta(n)).weekday() < 5 for n in range((end - start).days + 1))
+    """Weekdays from start to end, inclusive, without public holidays."""
+    off = set(Holiday.objects.filter(date__range=(start, end)).values_list("date", flat=True))
+    days = (start + timedelta(n) for n in range((end - start).days + 1))
+    return sum(d.weekday() < 5 and d not in off for d in days)
 
 
 class LeaveType(models.Model):

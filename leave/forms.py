@@ -27,7 +27,7 @@ class LeaveForm(forms.ModelForm):
             raise forms.ValidationError("Send a separate request for each year.")
         days = working_days(start, end)
         if not days:
-            raise forms.ValidationError("These dates are all on a weekend.")
+            raise forms.ValidationError("These dates have no working days.")
         if self.employee.leave_requests.filter(
             status__in=["pending", "approved"], start_date__lte=end, end_date__gte=start
         ).exists():
