@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap");
+:root { --ink: #12343b; --paper: #f5f8f7; --card: #fff; --line: #d5e0de; --accent: #0f766e; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ink: #e3efed; --paper: #0e1d20; --card: #15282c; --line: #2b4448; --accent: #2dd4bf; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 "Public Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; padding: 1rem 1.5rem; border-bottom: 3px solid var(--accent); background: var(--card); }
+nav strong { margin-right: auto; }
+main { max-width: 60rem; margin: auto; padding: 1.5rem; }
+a { color: var(--accent); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--line); }
+input, select, textarea { display: block; width: 100%; max-width: 24rem; padding: .5rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+input[type=checkbox] { display: inline; width: auto; }
+button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: 4px; background: var(--accent); color: var(--card); cursor: pointer; }
+nav form, td form { display: inline; margin: 0; }
+.message { padding: .75rem; border-left: 4px solid var(--accent); background: var(--card); }
