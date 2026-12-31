@@ -11,14 +11,13 @@ An internal web app for managing employee records and leave, built to replace Ba
 * Private employee details visible only to HR, the employee and their manager
 * Leave requests with balances, overlap checks and cancellation
 * Leave approval or rejection by the manager or HR
-* Admin panel for departments and leave types
+* Admin panel for departments, leave types and public holidays
+* Private employee documents, uploaded by HR
 
 ## Roadmap
 
 Not built yet:
 
-* Public holidays in leave calculations
-* Employee documents
 * Onboarding and offboarding
 * Attendance and time tracking
 * Reports
