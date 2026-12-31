@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Leave in {{ year }}</h1>
+{% if employee %}
+  <p>{% for type, left in balances %}{{ type }}: <strong>{% if left is None %}no limit{% else %}{{ left }} days left{% endif %}</strong><br>{% endfor %}</p>
+  <p><a href="{% url 'leave_new' %}">Request leave</a></p>
+  <h2>My requests</h2>
+  <div class="scroll"><table>
+    {% for r in mine %}
+    <tr><td>{{ r.leave_type }}</td><td>{{ r.start_date }} to {{ r.end_date }}</td><td>{{ r.days }} days</td><td>{{ r.get_status_display }}</td>
+    <td>{% if r.status == "pending" %}<form method="post" action="{% url 'leave_decide' r.pk 'cancel' %}">{% csrf_token %}<button>Cancel</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td>No requests yet.</td></tr>
+    {% endfor %}
+  </table></div>
+{% else %}
+  <p>Your account has no employee record yet. HR can add one under People.</p>
+{% endif %}
+{% if to_decide %}
+  <h2>Waiting for your decision</h2>
+  <div class="scroll"><table>
+    {% for r in to_decide %}
+    <tr><td>{{ r.employee }}</td><td>{{ r.leave_type }}</td><td>{{ r.start_date }} to {{ r.end_date }} ({{ r.days }} days)</td><td>{{ r.reason }}</td>
+    <td><form method="post" action="{% url 'leave_decide' r.pk 'approve' %}">{% csrf_token %}<button>Approve</button></form>
+    <form method="post" action="{% url 'leave_decide' r.pk 'reject' %}">{% csrf_token %}<button>Reject</button></form></td></tr>
+    {% endfor %}
+  </table></div>
+{% endif %}
+{% endblock %}
