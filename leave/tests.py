@@ -6,7 +6,7 @@ from django.test import TestCase
 from employees.models import Department, Employee
 
 from .forms import LeaveForm
-from .models import LeaveRequest, LeaveType, working_days
+from .models import Holiday, LeaveRequest, LeaveType, working_days
 
 User = get_user_model()
 
@@ -51,3 +51,7 @@ class LeaveTests(TestCase):
         self.client.force_login(self.worker.user)
         for url in ["/", "/leave/new/", "/people/", f"/people/{self.boss.pk}/"]:
             self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_holidays_are_not_counted(self):
+        Holiday.objects.create(date=date(2027, 3, 3), name="Test holiday")
+        self.assertEqual(self.request().days, 4)
