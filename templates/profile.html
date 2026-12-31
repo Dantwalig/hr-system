@@ -6,5 +6,6 @@
 {% if private %}
 <p>Employee number: {{ person.employee_number }}<br>Type: {{ person.get_employment_type_display }}<br>Start date: {{ person.start_date }}<br>Phone: {{ person.phone }}<br>Emergency contact: {{ person.emergency_contact }}</p>
 {% endif %}
+{% if user.is_hr or person.user == user %}<p><a href="{% url 'documents' person.pk %}">Documents</a></p>{% endif %}
 {% if user.is_hr %}<p><a href="{% url 'employee_edit' person.pk %}">Edit employee</a></p>{% endif %}
 {% endblock %}
