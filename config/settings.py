@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     "accounts",
     "employees",
     "leave",
+    "documents",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -68,3 +69,4 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not DEBUG
 AUTH_USER_MODEL = "accounts.User"
+MEDIA_ROOT = BASE_DIR / "media"
