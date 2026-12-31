@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>People</h1>
+{% if user.is_hr %}<p><a href="{% url 'employee_new' %}">Add employee</a></p>{% endif %}
+<form><input name="q" value="{{ query }}" placeholder="Search name, title or department" aria-label="Search"></form>
+<div class="scroll"><table>
+  <tr><th>Name</th><th>Title</th><th>Department</th><th>Email</th></tr>
+  {% for p in people %}
+  <tr><td><a href="{% url 'profile' p.pk %}">{{ p }}</a>{% if not p.is_active %} (inactive){% endif %}</td><td>{{ p.job_title }}</td><td>{{ p.department }}</td><td>{{ p.user.email }}</td></tr>
+  {% empty %}<tr><td colspan="4">No people found.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
