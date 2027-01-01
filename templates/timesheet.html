@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Timesheet{% if employee %}: {{ employee }}{% endif %}</h1>
+{% if own %}
+  <form method="post" action="{% url 'clock' %}">{% csrf_token %}
+    <input type="hidden" name="action" value="{% if is_open %}out{% else %}in{% endif %}">
+    <button>Clock {% if is_open %}out{% else %}in{% endif %}</button>
+  </form>
+{% endif %}
+<p><a href="?week={{ previous|date:'Y-m-d' }}">Previous</a> | Week of {{ start }} | <a href="?week={{ next|date:'Y-m-d' }}">Next</a></p>
+<div class="scroll"><table>
+  <tr><th>In</th><th>Out</th><th>Hours</th></tr>
+  {% for r in records %}<tr><td>{{ r.clock_in }}</td><td>{{ r.clock_out|default:"Still in" }}</td><td>{{ r.hours }}</td></tr>
+  {% empty %}<tr><td colspan="3">No records this week.</td></tr>{% endfor %}
+</table></div>
+<p><strong>Total: {{ total }} hours</strong>{% if approval %} (approved by {{ approval.approved_by }}){% endif %}</p>
+{% if can_approve %}
+  <form method="post" action="{% url 'timesheet_approve' employee.pk start|date:'Y-m-d' %}">{% csrf_token %}<button>Approve week</button></form>
+{% endif %}
+{% if team %}
+  <h2>Team</h2>
+  <p>{% for p in team %}<a href="{% url 'employee_timesheet' p.pk %}?week={{ start|date:'Y-m-d' }}">{{ p }}</a><br>{% endfor %}</p>
+{% endif %}
+{% endblock %}
