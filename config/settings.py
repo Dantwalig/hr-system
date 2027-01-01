@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "documents",
     "checklists",
     "attendance",
+    "audit",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
