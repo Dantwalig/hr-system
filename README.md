@@ -14,12 +14,12 @@ An internal web app for managing employee records and leave, built to replace Ba
 * Admin panel for departments, leave types and public holidays
 * Private employee documents, uploaded by HR
 * Onboarding and offboarding checklists for HR, managers and employees
+* Clock in and out, weekly timesheets and approval
 
 ## Roadmap
 
 Not built yet:
 
-* Attendance and time tracking
 * Reports
 * Recruitment and performance reviews
 * Payroll
