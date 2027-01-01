@@ -14,6 +14,7 @@
       <a href="{% url 'directory' %}">People</a>
       <a href="{% url 'tasks' %}">Tasks</a>
       <a href="{% url 'timesheet' %}">Time</a>
+      {% if user.is_hr %}<a href="{% url 'reports' %}">Reports</a>{% endif %}
       <a href="{% url 'password' %}">Password</a>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
     {% endif %}
