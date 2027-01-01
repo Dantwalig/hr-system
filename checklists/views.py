@@ -41,9 +41,7 @@ def start(request, employee_pk, kind):
     if employee.tasks.filter(kind=kind, done_at=None).exists():
         messages.error(request, "This checklist is already in progress.")
     else:
-        Task.objects.bulk_create(
-            Task(employee=employee, kind=kind, title=t.title, owner=t.owner)
-            for t in TemplateTask.objects.filter(kind=kind)
-        )
+        for t in TemplateTask.objects.filter(kind=kind):
+            Task.objects.create(employee=employee, kind=kind, title=t.title, owner=t.owner)
         messages.success(request, "Checklist started.")
     return redirect("profile", employee.pk)
