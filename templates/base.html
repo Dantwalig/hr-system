@@ -13,6 +13,7 @@
       <a href="{% url 'home' %}">Leave</a>
       <a href="{% url 'directory' %}">People</a>
       <a href="{% url 'tasks' %}">Tasks</a>
+      <a href="{% url 'timesheet' %}">Time</a>
       <a href="{% url 'password' %}">Password</a>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
     {% endif %}
