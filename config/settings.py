@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "employees",
     "leave",
     "documents",
+    "checklists",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
