@@ -8,4 +8,8 @@
 {% endif %}
 {% if user.is_hr or person.user == user %}<p><a href="{% url 'documents' person.pk %}">Documents</a></p>{% endif %}
 {% if user.is_hr %}<p><a href="{% url 'employee_edit' person.pk %}">Edit employee</a></p>{% endif %}
+{% if user.is_hr %}
+  <form method="post" action="{% url 'checklist_start' person.pk 'onboarding' %}">{% csrf_token %}<button>Start onboarding</button></form>
+  <form method="post" action="{% url 'checklist_start' person.pk 'offboarding' %}">{% csrf_token %}<button>Start offboarding</button></form>
+{% endif %}
 {% endblock %}
