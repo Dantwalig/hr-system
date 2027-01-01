@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<p><a href="{% url 'employees_csv' %}">Export employees</a> | <a href="{% url 'leave_csv' %}">Export leave</a></p>
+<h2>Active employees: {{ total }}</h2>
+<p>{% for d in departments %}{{ d.department__name }}: {{ d.n }}<br>{% endfor %}</p>
+<h2>Approved leave days in {{ year }}</h2>
+<p>{% for name, days in leave %}{{ name }}: {{ days }}<br>{% empty %}None yet.{% endfor %}</p>
+<h2>Recent changes</h2>
+<div class="scroll"><table>
+  {% for e in entries %}<tr><td>{{ e.at }}</td><td>{{ e.actor|default:"System" }}</td><td>{{ e.action }}</td><td>{{ e.model }} #{{ e.object_id }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
