@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tasks</h1>
+<div class="scroll"><table>
+  {% for t in tasks %}
+  <tr><td>{{ t.title }}</td><td>{{ t.employee }}</td><td>{{ t.get_kind_display }}</td><td>{{ t.get_owner_display }}</td>
+  <td><form method="post" action="{% url 'task_complete' t.pk %}">{% csrf_token %}<button>Done</button></form></td></tr>
+  {% empty %}<tr><td>No open tasks.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
